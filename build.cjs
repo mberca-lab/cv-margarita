@@ -37,6 +37,9 @@ const cvStyles = `
     .cv-document .cv-project h3 { margin-top: 12px; }
     .cv-document .cv-project p { margin: 4px 0; }
     .cv-document .cv-supporting { font-size: 10pt; }
+    .cv-document .cv-supporting .cv-project { margin: 0 0 6px; }
+    .cv-document .cv-supporting .cv-project h3 { margin-top: 5px; }
+    .cv-document .cv-supporting .cv-project p { margin: 2px 0; line-height: 1.22; }
     .cv-document a { color: inherit; text-underline-offset: 3px; }
     @page { size: A4; margin: 14mm; }
     @media print {
@@ -129,7 +132,7 @@ const liveProjects = [
   { id: "alice-in-wonderland-analysis", title: "Wonderland, Measured", text: "A reading room for words and chapters: text analytics turned into a story." }
 ];
 const skillNodes = [
-  { id: "r", label: ["R"], x: 260, y: 55, glyph: "R", blurb: "Reproducible, documented analytical code that supports reliable recommendations.", cases: ["linkedin-retention", "ai-readiness-measurement", "ai-workflows", "content-performance"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
+  { id: "r", label: ["Data &", "code"], x: 260, y: 55, glyph: "R", blurb: "R, Python and SQL for reproducible analysis, integrated data and reliable recommendations.", cases: ["linkedin-retention", "ai-readiness-measurement", "ai-workflows", "content-performance", "product-adoption-analytics"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
   { id: "ml", label: ["Machine", "learning"], x: 430, y: 130, glyph: "ML", blurb: "Random forests, association rules and clustering used where they clarify a decision.", cases: ["content-performance"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
   { id: "ai", label: ["Applied AI"], x: 430, y: 300, glyph: "AI", blurb: "Developing repeatable AI-enabled workflows and studying adoption, trust and readiness.", cases: ["ai-workflows", "agentic-research", "ai-readiness-measurement", "copilot-early-user-research"], live: ["ai-adoption-atlas"] },
   { id: "story", label: ["Storytelling"], x: 260, y: 350, glyph: "\u201C", blurb: "Turning analysis into a narrative that people act on.", cases: ["post-migration-customer-experience", "linkedin-retention"], live: ["ai-adoption-atlas", "alice-in-wonderland-analysis"] },
@@ -244,7 +247,7 @@ function siteMarkup() {
       </header>
       ${skillsMarkup()}<section id="work" aria-labelledby="work-title">
         ${heading("work-title", "01", "Selected work", "Analytics, measurement &amp; applied AI.")}
-        <p class="section-intro">From AI-enabled analytical workflows and product decisions to people analytics and measurement. Each case shows the question, my contribution and delivered output. Confidential findings and customer details are omitted.</p>
+        <p class="section-intro">From internally published AI-enabled workflows and product decisions to people analytics and measurement programmes. Each case shows the question, my contribution and delivered output. Confidential findings and customer details are omitted.</p>
         <div class="filters" id="project-filters" role="group" aria-label="Filter selected work" hidden>
           ${[["all", "All work"], ["applied-ai", "AI solutions"], ["product", "Product analytics"], ["research", "Workplace AI"], ["customer", "Customer analytics"], ["workforce", "Workforce & measurement"]].map(([value, label]) => `<button class="filter" type="button" data-filter="${value}" aria-pressed="${value === "all"}">${escape(label)}</button>`).join("")}
         </div>

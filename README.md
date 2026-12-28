@@ -52,12 +52,12 @@ Telefónica. Keep it curated around delivered research, analytical workstreams
 and measurement programmes, not routine activity counts. The three opening
 evidence links are sourced from `highlights` in `assets/portfolio.json`.
 The private detailed CV expands six leading cases with their question, contribution,
-output and, where supported, analytical approach and interpretation. The four
+output and, where supported, analytical approach and interpretation. The five
 remaining cases form a compact additional-work section. Public evidence links
 appear beside the relevant cases. The website opens with three contrasting
-cases (AI-enabled workflows, content performance and LinkedIn retention); seven more
+cases (AI-enabled workflows, content performance and LinkedIn retention); eight more
 remain in a native, keyboard-accessible "Further work" disclosure. Category
-filters search all ten and reveal matching additional cases. Direct case
+filters search all eleven and reveal matching additional cases. Direct case
 links restore the all-work view and open the containing disclosure when needed.
 Microsoft, LinkedIn and MetLife each show two leading achievements in the
 initial career view. Their remaining bullets, and other employers' role details,

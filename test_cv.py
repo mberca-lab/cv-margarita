@@ -202,6 +202,35 @@ class CasePresentationTests(unittest.TestCase):
             finally:
                 browser.close()
 
+    def test_recent_achievements_and_hr_technology_are_discoverable(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                with browser.new_context(reduced_motion="reduce") as context:
+                    page = context.new_page()
+                    page.goto((ROOT / "index.html").as_uri())
+                    hero = page.locator(".hero-evidence").inner_text()
+                    self.assertIn("Copilot analytical skills", hero)
+                    self.assertIn("annual savings", hero)
+                    self.assertIn("enterprise customers", hero)
+                    self.assertIn("published reusable Copilot analytical skills",
+                                  page.locator("#microsoft li:visible").first.inner_text())
+                    self.assertIn("annual licensing savings",
+                                  page.locator("#microsoft li:visible").nth(1).inner_text())
+                    page.get_by_role("button", name="Product analytics", exact=True).click()
+                    telemetry = page.locator("#case-product-adoption-analytics")
+                    self.assertTrue(telemetry.is_visible())
+                    self.assertIn("SQL", telemetry.inner_text())
+                    self.assertIn("office hours", telemetry.inner_text())
+                    tools = page.locator("#methods").inner_text()
+                    for platform in ["SAP SuccessFactors", "beqom", "OBIEE", "QlikView",
+                                     "Databricks", "Microsoft Fabric"]:
+                        self.assertIn(platform, tools)
+                    self.assertNotRegex(page.locator("main").text_content(),
+                                        r"[£€$]\s*\d")
+            finally:
+                browser.close()
+
     def test_principal_roles_show_two_achievements_and_expand_without_duplicates(self):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()

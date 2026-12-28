@@ -96,11 +96,11 @@ class ThemeTests(unittest.TestCase):
         visible = self.page.locator(".project:visible")
         self.assertEqual(visible.evaluate_all("(els) => els.map(el => el.id)"),
                          ["case-" + identifier for identifier in FEATURED_IDS])
-        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 10 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 11 examples")
         self.page.locator("#more-work > summary").focus()
         self.page.keyboard.press("Enter")
         self.assertEqual(visible.count(), len(DATA["projects"]))
-        expect(self.page.locator("#project-count")).to_have_text("Showing 10 of 10 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 11 of 11 examples")
         for category, label in [("research", "Workplace AI"), ("workforce", "Workforce & measurement"),
                                 ("customer", "Customer analytics"), ("applied-ai", "AI solutions"), ("product", "Product analytics")]:
             self.page.get_by_role("button", name=label, exact=True).click()
@@ -112,7 +112,7 @@ class ThemeTests(unittest.TestCase):
         self.assertEqual(visible.count(), len(DATA["projects"]))
         self.page.locator("#more-work > summary").click()
         self.assertEqual(visible.count(), len(FEATURED_IDS))
-        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 10 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 11 examples")
         for project in DATA["projects"]:
             case = self.page.locator("#case-" + project["id"])
             for field in ["question", "contribution", "outcome"]:
@@ -154,7 +154,7 @@ class ThemeTests(unittest.TestCase):
                 with fitz.open(output) as document:
                     self.assertEqual(len(document), 2, theme)
                     self.assertIn("2025 Agentic Teaming & Trust Research Report",
-                                  document[0].get_text())
+                                  " ".join(document[0].get_text().split()))
                 self.assertTrue(self.page.locator(".shell").is_hidden())
                 self.assertEqual(self.page.locator("body").evaluate(
                     "(el) => getComputedStyle(el).backgroundColor"), "rgb(255, 255, 255)")
