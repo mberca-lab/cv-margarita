@@ -70,7 +70,7 @@ class CvTests(unittest.TestCase):
                         for key in ["approach", "interpretation"]:
                             if key in project:
                                 self.assertIn(project[key], appendix)
-            self.assertIn("SUPPORTING MEASUREMENT & EARLIER ANALYSIS", appendix)
+            self.assertIn("ADDITIONAL ANALYTICS & MEASUREMENT", appendix)
             links = [
                 link.get("uri")
                 for page in list(document)[2:]
@@ -152,15 +152,16 @@ class CasePresentationTests(unittest.TestCase):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             try:
-                with browser.new_context(java_script_enabled=False) as context:
+                with browser.new_context(java_script_enabled=False, reduced_motion="reduce") as context:
                     page = context.new_page()
                     page.goto((ROOT / "index.html").as_uri())
                     hero = page.locator(".hero")
-                    self.assertIn("People Science", hero.locator("h1").inner_text())
-                    self.assertIn("People Analytics · People Science · Workplace AI",
+                    self.assertIn("Data Science", hero.locator("h1").inner_text())
+                    self.assertIn("Applied AI", hero.locator("h1").inner_text())
+                    self.assertIn(DATA["specialisms"],
                                   hero.locator(".eyebrow").first.text_content())
-                    self.assertNotIn("Microsoft", hero.locator(".hero-copy").inner_text())
-                    self.assertIn("behavioural science", hero.locator(".intro").inner_text())
+                    self.assertIn("LinkedIn and Microsoft", hero.locator(".intro").inner_text())
+                    self.assertIn("people science and HR", hero.locator(".intro").inner_text())
                     self.assertNotIn(DATA["headline"], hero.locator(".hero-role").inner_text())
                     request = hero.get_by_role("link", name="Request CV on LinkedIn")
                     self.assertTrue(request.is_visible())
@@ -174,7 +175,7 @@ class CasePresentationTests(unittest.TestCase):
             finally:
                 browser.close()
 
-    def test_people_analytics_leads_without_losing_research_evidence(self):
+    def test_broader_analytics_leads_without_losing_research_evidence(self):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             try:
@@ -184,15 +185,15 @@ class CasePresentationTests(unittest.TestCase):
                 self.assertEqual(proofs.locator("strong").all_text_contents(),
                                  [highlight["title"] for highlight in DATA["highlights"]])
                 self.assertEqual(proofs.first.get_attribute("href"),
-                                 "#case-linkedin-retention")
+                                 "#case-ai-workflows")
                 for index, highlight in enumerate(DATA["highlights"]):
                     proof = proofs.nth(index)
                     self.assertEqual(proof.get_attribute("href"), highlight["href"])
                     proof.click()
                     self.assertTrue(page.locator(highlight["href"]).is_visible())
                 self.assertEqual(page.locator(".project-lead").get_attribute("id"),
-                                 "case-linkedin-retention")
-                self.assertIn("People insights, measurement & AI adoption",
+                                 "case-ai-workflows")
+                self.assertIn("Analytics, measurement & applied AI",
                               page.locator("#work-title").inner_text())
                 self.assertIn("Research is a foundation",
                               page.locator("#research .section-intro").inner_text())

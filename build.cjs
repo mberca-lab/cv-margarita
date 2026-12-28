@@ -16,7 +16,7 @@ const cvPageTwoJobs = data.experience.slice(2, 5);
 const cvEarlierJobs = data.experience.slice(5);
 const themeStyle = template.match(/:root \{[\s\S]*?\n    \* \{/)[0].replace(/\n    \* \{$/, "");
 const themeScript = template.match(/<script>[\s\S]*?<\/script>/)[0];
-const featuredProjectIds = ["linkedin-retention", "agentic-research", "metlife-service-survey"];
+const featuredProjectIds = ["ai-workflows", "content-performance", "linkedin-retention"];
 
 const cvStyles = `
     .cv-document { font-family: Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: var(--cp-text); }
@@ -108,7 +108,7 @@ function cvMarkup(extended = false) {
       markup += `<section class="cv-page"><h2>Selected research, analytics &amp; measurement / ${page + 1}</h2>`;
       markup += projects.map(cvProject).join("");
       if (page === 1 && supporting.length) {
-        markup += `<h2>Supporting measurement &amp; earlier analysis</h2><div class="cv-supporting">`;
+        markup += `<h2>Additional analytics &amp; measurement</h2><div class="cv-supporting">`;
         for (const project of supporting) {
           markup += `<article class="cv-project"><h3>${escape(project.title)} <span class="cv-date">/ ${escape(project.employer)} / ${escape(project.dates)}</span></h3>
             <p>${escape(project.contribution)}</p><p><b>Output:</b> ${escape(project.outcome)}</p></article>`;
@@ -123,18 +123,18 @@ function cvMarkup(extended = false) {
 
 const liveBase = "https://mberca-lab.github.io/";
 const liveProjects = [
+  { id: "ai-adoption-atlas", title: "AI Adoption Atlas", text: "Do developers trust what they use? Four public survey waves, model comparisons and a scroll-driven story about AI adoption.", stats: [[4, "public survey waves"]] },
   { id: "engagement-atlas", title: "Engagement Atlas", text: "Real public HR survey data, thoughtful machine learning and an interactive engagement atlas.", stats: [[630, "agency-year observations"], [85, "agencies"], [8, "survey years"]] },
-  { id: "ai-adoption-atlas", title: "AI, in Practice", text: "Do developers trust what they use? Four public survey waves, model comparisons and a scroll-driven story about AI adoption.", stats: [[4, "public survey waves"]] },
   { id: "titanic-patterns", title: "Titanic Patterns", text: "Association rules, random forest and Bayesian logistic regression, in reproducible R and Python." },
   { id: "alice-in-wonderland-analysis", title: "Wonderland, Measured", text: "A reading room for words and chapters: text analytics turned into a story." }
 ];
 const skillNodes = [
-  { id: "r", label: ["R"], x: 260, y: 55, glyph: "R", blurb: "R-first analysis: reproducible, documented code behind every recommendation.", cases: ["linkedin-retention", "ai-readiness-measurement"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
-  { id: "ml", label: ["Machine", "learning"], x: 430, y: 130, glyph: "ML", blurb: "Random forests, association rules and clustering used where they clarify a decision.", cases: [], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
-  { id: "ai", label: ["AI readiness"], x: 430, y: 300, glyph: "AI", blurb: "Measuring and explaining AI adoption, trust and readiness in the workforce.", cases: ["agentic-research", "ai-readiness-measurement", "copilot-early-user-research"], live: ["ai-adoption-atlas"] },
+  { id: "r", label: ["R"], x: 260, y: 55, glyph: "R", blurb: "Reproducible, documented analytical code that supports reliable recommendations.", cases: ["linkedin-retention", "ai-readiness-measurement", "ai-workflows", "content-performance"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
+  { id: "ml", label: ["Machine", "learning"], x: 430, y: 130, glyph: "ML", blurb: "Random forests, association rules and clustering used where they clarify a decision.", cases: ["content-performance"], live: ["engagement-atlas", "ai-adoption-atlas", "titanic-patterns"] },
+  { id: "ai", label: ["Applied AI"], x: 430, y: 300, glyph: "AI", blurb: "Developing repeatable AI-enabled workflows and studying adoption, trust and readiness.", cases: ["ai-workflows", "agentic-research", "ai-readiness-measurement", "copilot-early-user-research"], live: ["ai-adoption-atlas"] },
   { id: "story", label: ["Storytelling"], x: 260, y: 350, glyph: "\u201C", blurb: "Turning analysis into a narrative that people act on.", cases: ["post-migration-customer-experience", "linkedin-retention"], live: ["ai-adoption-atlas", "alice-in-wonderland-analysis"] },
   { id: "survey", label: ["Surveys &", "mixed methods"], x: 90, y: 300, glyph: "S", blurb: "Survey design, psychometrics and listening programmes, combined with behavioural data.", cases: ["metlife-service-survey", "metlife-exit-programme", "copilot-early-user-research", "ai-readiness-measurement"], live: ["engagement-atlas", "ai-adoption-atlas"] },
-  { id: "causal", label: ["Causal", "methods"], x: 90, y: 130, glyph: "C", blurb: "Relative risk, relative weight and Bayesian models to separate drivers from noise.", cases: ["linkedin-retention", "ai-readiness-measurement"], live: ["titanic-patterns"] }
+  { id: "causal", label: ["Statistical", "modelling"], x: 90, y: 130, glyph: "C", blurb: "Regression, relative risk, relative weight and Bayesian models to understand patterns and uncertainty.", cases: ["linkedin-retention", "ai-readiness-measurement", "content-performance"], live: ["titanic-patterns"] }
 ];
 const skillEdges = [["hub", "r"], ["hub", "ml"], ["hub", "ai"], ["hub", "story"], ["hub", "survey"], ["hub", "causal"],
   ["r", "ml"], ["ml", "ai"], ["ai", "story"], ["story", "survey"], ["survey", "causal"], ["causal", "r"], ["r", "survey"], ["causal", "ml"]];
@@ -155,12 +155,12 @@ function skillsMarkup() {
       <circle class="ring" r="36"/><circle class="dot" r="30"/><text class="glyph" y="1">${escape(node.glyph)}</text>
       <text y="${52}">${node.label.map((line, i) => `<tspan x="0" dy="${i ? 18 : 0}">${escape(line)}</tspan>`).join("")}</text></g>`).join("");
   return `<section id="skills" aria-labelledby="skills-title">
-        ${heading("skills-title", "00", "Skills &amp; live projects", "How I turn people data into decisions leaders can trust.")}
+        ${heading("skills-title", "00", "Skills &amp; live projects", "From analytical methods to practical solutions.")}
         <p class="section-intro reveal">Six capabilities I use together. Select one to highlight the case studies and live projects where it shows up.</p>
         <div class="skills-layout">
           <div class="constellation reveal">
-            <svg id="constellation" viewBox="0 0 520 440" role="group" aria-label="Skills constellation: six skills connected around people data">
-              ${edges}<g class="hub" transform="translate(${hubPoint.x} ${hubPoint.y})" aria-hidden="true"><circle class="dot" r="38"/><text text-anchor="middle"><tspan x="0" dy="-7">People</tspan><tspan x="0" dy="16">data</tspan></text></g>
+            <svg id="constellation" viewBox="0 0 520 440" role="group" aria-label="Skills constellation: six skills connected around evidence">
+              ${edges}<g class="hub" transform="translate(${hubPoint.x} ${hubPoint.y})" aria-hidden="true"><circle class="dot" r="38"/><text text-anchor="middle"><tspan x="0" dy="-7">Data &amp;</tspan><tspan x="0" dy="16">evidence</tspan></text></g>
               ${nodes}
             </svg>
           </div>
@@ -228,11 +228,11 @@ function siteMarkup() {
         <div class="hero-copy">
           <p class="eyebrow">${escape(data.specialisms)}</p>
           <p class="hero-name">${escape(data.name)}</p><p class="hero-role">${escape(data.location)} · ${escape(data.languages)}</p>
-          <h1>People Science<br><em>&amp; Analytics.</em></h1>
-          <p class="hero-value">I turn people data into decisions leaders can trust.</p>
+          <h1>Data Science,<br>Analytics<br><em>&amp; Applied AI.</em></h1>
+          <p class="hero-value">I turn complex data into decisions leaders can trust.</p>
           <p class="intro">${escape(data.heroIntro)}</p>
           <div class="actions"><a class="button primary" href="#skills">Explore projects <span aria-hidden="true">↓</span></a><a class="button" href="${escape(data.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a><a class="button" href="${escape(data.linkedin)}" target="_blank" rel="noopener noreferrer">Request CV on LinkedIn <span aria-hidden="true">↗</span></a><a class="button link-quiet" href="#experience">View experience</a></div>
-          <p class="hero-caption">R-first analysis · Clear recommendations · English &amp; Spanish</p>
+          <p class="hero-caption">R · Python · SQL · Statistical modelling · Applied AI</p>
         </div>
         <aside class="hero-evidence" aria-label="Selected career evidence">
           <p class="eyebrow">Selected evidence</p>
@@ -243,10 +243,10 @@ function siteMarkup() {
         </aside>
       </header>
       ${skillsMarkup()}<section id="work" aria-labelledby="work-title">
-        ${heading("work-title", "01", "Selected work", "People insights, measurement &amp; AI adoption.")}
-        <p class="section-intro">Engagement and retention insights at LinkedIn Glint, employee listening and measurement at MetLife, and customer-experience analytics and selected workplace AI studies at Microsoft. Each case starts with an organisational question and shows my contribution and delivered output, with research methods available to explore. Confidential findings and customer details are omitted.</p>
+        ${heading("work-title", "01", "Selected work", "Analytics, measurement &amp; applied AI.")}
+        <p class="section-intro">From AI-enabled analytical workflows and product decisions to people analytics and measurement. Each case shows the question, my contribution and delivered output. Confidential findings and customer details are omitted.</p>
         <div class="filters" id="project-filters" role="group" aria-label="Filter selected work" hidden>
-          ${[["all", "All work"], ["research", "Workplace AI"], ["customer", "Customer analytics"], ["workforce", "Workforce & measurement"]].map(([value, label]) => `<button class="filter" type="button" data-filter="${value}" aria-pressed="${value === "all"}">${escape(label)}</button>`).join("")}
+          ${[["all", "All work"], ["applied-ai", "AI solutions"], ["product", "Product analytics"], ["research", "Workplace AI"], ["customer", "Customer analytics"], ["workforce", "Workforce & measurement"]].map(([value, label]) => `<button class="filter" type="button" data-filter="${value}" aria-pressed="${value === "all"}">${escape(label)}</button>`).join("")}
         </div>
         <p class="project-count" id="project-count" aria-live="polite" aria-atomic="true">Showing ${featured.length} of ${data.projects.length} examples</p>
         <div class="projects">${featured.map(projectMarkup).join("")}</div>
@@ -259,7 +259,7 @@ function siteMarkup() {
       </section>
       <section id="research" aria-labelledby="research-title">
         ${heading("research-title", "02", "Public research", "Three publications. Shared contributions.")}
-        <p class="section-intro">Research is a foundation of my people-science work: careful measurement and evidence help make practical recommendations trustworthy. These publications reflect shared contributions to understanding AI at work.</p>
+        <p class="section-intro">Research is a foundation of my analytical work: careful measurement and evidence help make practical recommendations trustworthy. These publications reflect shared contributions to understanding AI at work.</p>
         <article class="publication"><div>
           <p class="eyebrow">${escape(publication.role)} / ${escape(publication.publisher)} / ${escape(publication.year)}</p>
           <h3>${escape(publication.title)}</h3><p>${escape(publication.detail)}</p>
@@ -269,8 +269,8 @@ function siteMarkup() {
           <a class="button" href="${escape(research.url)}" target="_blank" rel="noopener noreferrer">${escape(research.linkLabel)} <span aria-hidden="true">↗</span></a></article>`).join("")}</div>
       </section>
       <section id="experience" aria-labelledby="experience-title">
-        ${heading("experience-title", "03", "Career", "A career built around people and evidence.")}
-        <p class="section-intro">From workforce reporting and employee listening to people analytics and workplace AI, the context has changed. The work still begins with understanding the problem and making the evidence useful.</p>
+        ${heading("experience-title", "03", "Career", "A career built around data, people and evidence.")}
+        <p class="section-intro">From HR operations and workforce reporting to applied data science, product analytics and AI-enabled solutions, my career has been built around translating evidence into decisions.</p>
         <nav class="timeline" aria-label="Career timeline">${[5, 4, 3, 2, 1, 0].map(index => `<a href="#${data.experience[index].id}">${["2022", "2019", "2015", "2014", "2012", "2011"][index]} / ${escape(data.experience[index].employer.split(" / ")[0])}</a>`).join("")}</nav>
         ${data.experience.slice(0, 6).map(jobMarkup).join("")}
         <details class="early-career"><summary>Earlier foundations / 2006–2011</summary>${data.experience.slice(6).map(jobMarkup).join("")}</details>
@@ -293,7 +293,7 @@ function siteMarkup() {
         <p class="certification">${escape(data.certifications[0])}</p>
       </section>
       <section id="contact" aria-labelledby="contact-title" class="closing">
-        <div><h2 id="contact-title">Let's compare notes.</h2><p>For people analytics, people science and workplace AI opportunities, research conversations or a current CV, connect with me on LinkedIn. My focus is employee listening, engagement and retention, measurement and AI adoption.</p>
+        <div><h2 id="contact-title">Let's compare notes.</h2><p>I welcome opportunities in data science, product and people analytics, measurement science and applied AI, including AI-enabled workflows and adoption. For opportunities, research conversations or a current CV, connect with me on LinkedIn.</p>
           <div class="actions"><a class="button" href="${escape(data.linkedin)}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a></div>
         </div><div class="resource-list">
           <a class="button" href="https://github.com/mberca-lab" target="_blank" rel="noopener noreferrer"><span>Explore my GitHub projects</span><span aria-hidden="true">↗</span></a>
@@ -572,7 +572,7 @@ function docxCv(designed) {
   children.push(heading("Knowledge sharing & inclusion"), paragraph(data.community, { style: "CVSmall" }));
   return new Document({
     creator: data.name,
-    title: `${data.name} — People Science & Analytics`,
+    title: `${data.name} — ${data.headline}`,
     description: "Career CV with public-safe achievements and source-verified research credit.",
     styles: {
       default: {

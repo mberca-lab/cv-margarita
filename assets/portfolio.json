@@ -1,52 +1,52 @@
 {
   "name": "Margarita Bermejo Cano",
-  "headline": "People Science & Analytics",
-  "specialisms": "People Analytics · People Science · Workplace AI",
+  "headline": "Data Science, Analytics & Applied AI",
+  "specialisms": "People & Product Analytics · Measurement Science · Applied AI",
   "location": "Ireland",
   "languages": "English & Spanish",
   "linkedin": "https://www.linkedin.com/in/margaritabermejocano/",
   "website": "https://mberca-lab.github.io/cv-margarita/",
-  "edition": "November 2026",
-  "summary": "People analytics and people science specialist combining employee listening, psychometrics and workplace AI insights. My experience spans engagement and attrition-risk analysis, regional survey programmes, customer-experience recommendations and selected AI-readiness and human–agent teaming studies. Research co-authorship underpins my evidence-led approach. I translate employee, customer and workforce evidence into clear stakeholder recommendations.",
-  "heroIntro": "I combine people analytics, behavioural science and AI-adoption insights to help organisations understand their people and make evidence-informed decisions.",
+  "edition": "December 2026",
+  "summary": "Over 15 years of experience across data analytics, people science and HR, including seven years at LinkedIn and Microsoft. I combine applied data science, measurement science and business expertise to turn complex data into reliable evidence and strategic decisions. My work spans statistical modelling, product and people analytics, psychometrics, AI adoption and reusable AI-enabled analytical workflows.",
+  "heroIntro": "With over 15 years across data analytics, people science and HR, including seven years at LinkedIn and Microsoft, I combine applied data science, measurement science and business expertise to solve complex problems and develop reliable analytical solutions.",
   "highlights": [
     {
-      "title": "Engagement & retention insights",
-      "text": "Engagement-driver, linked-data and attrition-risk analysis, explained to customer-facing teams and senior customer stakeholders.",
+      "title": "AI solutions & analytical automation",
+      "text": "Developed reusable AI-enabled workflows for analysis and reporting, with validation checks and human review.",
+      "context": "Microsoft / 2026",
+      "href": "#case-ai-workflows"
+    },
+    {
+      "title": "Product analytics & commercial decisions",
+      "text": "Used statistical modelling and content-usage analysis to inform optimisation and licensing decisions.",
+      "context": "Microsoft Viva Glint / 2024–2025",
+      "href": "#case-content-performance"
+    },
+    {
+      "title": "People analytics & measurement",
+      "text": "Linked employee feedback and behavioural data to inform engagement and retention recommendations.",
       "context": "LinkedIn Glint / 2019–2022",
       "href": "#case-linkedin-retention"
-    },
-    {
-      "title": "Workplace AI insights & research",
-      "text": "Led analysis for selected AI-readiness and human–agent teaming studies; co-author of public reports on agentic teaming and LLM productivity.",
-      "context": "Microsoft / published research",
-      "href": "#research"
-    },
-    {
-      "title": "Employee listening & measurement",
-      "text": "Led the EMEA HR Shared Services customer-satisfaction survey from design through implementation, analysis and reporting.",
-      "context": "MetLife / broader remit across 25 EMEA countries",
-      "href": "#case-metlife-service-survey"
     }
   ],
   "skills": [
     {
-      "title": "People science & measurement",
-      "items": ["Survey design and measurement testing", "Exploratory and confirmatory factor analysis", "Reliability testing and item analysis", "Regression, correlation and relative weight analysis", "Quantitative and qualitative survey analysis", "Key-driver and relative-risk analysis"]
+      "title": "Statistical modelling & measurement",
+      "items": ["Regression and predictive modelling", "Exploratory and confirmatory factor analysis", "Psychometrics, reliability and item analysis", "Key-driver, relative-weight and relative-risk analysis", "Quantitative and qualitative survey analysis"]
     },
     {
-      "title": "Analytics & tools",
-      "items": ["R / primary analytical language", "SQL, Python and Excel", "KQL / Azure Data Explorer", "Power BI / working knowledge", "Linked-data and attrition-risk analysis", "Reusable code and analytical automation"]
+      "title": "Data analytics & tools",
+      "items": ["R (primary), Python and SQL", "Product usage, licensing and customer analytics", "Linked-data and workforce analytics", "KQL / Azure Data Explorer; Power BI (working knowledge)", "Machine learning and reproducible analysis"]
     },
     {
-      "title": "Business & delivery",
-      "items": ["AI readiness and adoption insights", "Customer and employee experience", "Content taxonomy and data quality", "Cross-functional options assessment", "Stakeholder presentations and guidance", "Evidence-to-decision translation"]
+      "title": "Applied AI & business delivery",
+      "items": ["Reusable AI-enabled analytical workflows", "Prompt and context design, validation and human review", "AI adoption, readiness and human–agent collaboration", "HR, employee listening and workforce insights", "Stakeholder recommendations and cross-functional partnership"]
     }
   ],
   "cvSkills": [
-    ["Analysis", "R (primary), SQL, Python, Excel; KQL / Azure Data Explorer; Power BI (working knowledge)."],
-    ["Methods", "Survey design; measurement structure, reliability and item testing (EFA/CFA); regression; relative weight, key-driver and relative-risk analysis; quantitative and qualitative survey analysis."],
-    ["Delivery", "Customer and workforce insights; AI readiness and adoption; data quality and taxonomy design; analytical automation; stakeholder presentations and cross-functional partnership."]
+    ["Tools", "R (primary), Python, SQL, Excel; KQL / Azure Data Explorer; Power BI (working knowledge)."],
+    ["Methods", "Regression, predictive modelling, psychometrics (EFA/CFA, reliability and item analysis), survey design, key-driver and relative-risk analysis."],
+    ["Delivery", "Product and people analytics; AI adoption; reusable AI-enabled workflows, validation and human review; stakeholder recommendations."]
   ],
   "experience": [
     {
@@ -56,18 +56,28 @@
       "title": "People Science Analyst",
       "dates": "Apr 2022 – Dec 2026",
       "location": "Ireland",
-      "scope": "People science, customer-experience analytics and selected workplace AI-adoption studies.",
+      "scope": "Applied data science, product and people analytics, workplace AI research and analytical automation.",
       "bullets": [
-        "Translated post-migration Net Promoter Score (NPS) survey findings into prioritised customer-experience recommendations for product teams, comparing customer groups and satisfaction-driver patterns.",
+        "Developed reusable AI-enabled analytical and reporting workflows, combining structured prompts, analytical code, validation checks and human review.",
+        "Analysed product content usage and performance using statistical modelling to inform optimisation and licensing decisions.",
         "Led analysis for selected studies within an enterprise agentic AI readiness and adoption research programme; co-authored the full 2025 Agentic Teaming & Trust Research Report.",
+        "Translated post-migration Net Promoter Score (NPS) survey findings into prioritised customer-experience recommendations for product teams, comparing customer groups and satisfaction-driver patterns.",
         "Led AI-readiness measurement analysis using exploratory and confirmatory factor analysis, reliability testing and item analysis; contributed underlying analyses to The state of AI change readiness eBook.",
         "Co-produced the first early-access AI-assistant survey report as one of two analysts and maintained recurring reporting; survey insights featured in public workplace research and conference presentations.",
         "Extended reusable R analysis code for recurring research and documented prompts and context templates for AI-assisted analytical planning."
       ],
       "additional": [
+        "Used SQL to combine product usage, licensing and subscription signals at account level, investigating coverage gaps and metric definitions.",
         "Helped modernise a recommended-action library, using performance analysis to inform licensing decisions, improve its architecture and coordinate content-quality fixes.",
         "Assessed build-versus-leverage options for licence and usage data, aligning product, engineering and privacy partners on requirements and trade-offs.",
         "Explored product telemetry using KQL and produced draft views; reviewed a 360-feedback Power BI dashboard for quality and accessibility."
+      ],
+      "cvBullets": [
+        "Developed reusable AI-enabled analytical and reporting workflows, combining structured prompts, analytical code, validation checks and human review.",
+        "Analysed product content usage and performance using statistical modelling to inform optimisation and licensing decisions.",
+        "Used SQL to combine product usage, licensing and subscription signals at account level, investigating coverage gaps and metric definitions.",
+        "Led analysis for selected studies within an enterprise agentic AI readiness and adoption research programme; co-authored the full 2025 Agentic Teaming & Trust Research Report.",
+        "Led AI-readiness measurement analysis (EFA/CFA, reliability and item analysis); contributed to the AI change readiness eBook and post-migration customer NPS recommendations."
       ]
     },
     {
@@ -330,6 +340,42 @@
       "tags": ["Behavioural profiling", "Service analytics", "Targeted recommendations"],
       "status": "Supporting earlier analysis",
       "supporting": true
+    },
+    {
+      "id": "ai-workflows",
+      "employer": "Microsoft",
+      "number": "09",
+      "category": "applied-ai",
+      "categoryLabel": "Applied AI",
+      "dates": "2026",
+      "title": "Reusable AI-enabled analytical workflows",
+      "summary": "Developed structured, repeatable workflows to support recurring analytical and reporting tasks.",
+      "question": "How can AI make recurring analysis more reusable while preserving analytical quality?",
+      "contribution": "Developed AI-assisted workflows for analytical planning, reporting and executive storytelling, including reusable prompts and code.",
+      "approach": "Structured the workflow around task context, analytical steps and output checks, with human review and validation against trusted data.",
+      "outcome": "Reusable analytical and reporting workflows and documentation for colleagues; designed to support consistency and reduce repeated manual work.",
+      "interpretation": "Workflow development and knowledge sharing, not a claim of production deployment or independently measured productivity gains.",
+      "tags": ["Applied AI", "Workflow automation", "Validation & human review"],
+      "status": "Internal workflow development",
+      "supporting": true
+    },
+    {
+      "id": "content-performance",
+      "employer": "Microsoft Viva Glint",
+      "number": "10",
+      "category": "product",
+      "categoryLabel": "Product analytics",
+      "dates": "2024–2025",
+      "title": "Content performance & licensing analytics",
+      "summary": "Combined product-content usage and statistical modelling to inform content portfolio and licensing decisions.",
+      "question": "Which content resources provide value through usage, and where should the portfolio be reviewed?",
+      "contribution": "Analysed resource usage, standardised content records and applied Pareto analysis, random forests and regression to examine usage patterns.",
+      "approach": "Compared relative usage, examined factors associated with low usage and considered content costs alongside analytical findings.",
+      "outcome": "Recommendations to optimise the content library and inform licensing decisions.",
+      "interpretation": "Usage is one measure of value; recommendations also need to consider content quality, cost and business context.",
+      "tags": ["Product analytics", "Statistical modelling", "Commercial decisions"],
+      "status": "Product content optimisation workstream",
+      "supporting": true
     }
   ],
   "contributions": [
@@ -397,5 +443,5 @@
     ["Bachelor of Business Administration (Tourism)", "Universidad de Salamanca", ""]
   ],
   "certifications": ["Microsoft Certified: Azure AI Fundamentals / 2025"],
-  "community": "Contributed to an organisation-wide AI skilling working group; authored practical inclusion guidance and delivered internal talks on inclusion priorities."
+  "community": "Contributed to an organisation-wide AI skilling working group; shared repeatable agent workflows for data science and delivered internal inclusion talks."
 }
