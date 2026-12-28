@@ -1,16 +1,16 @@
 # Career portfolio
 
-Public career portfolio: people analytics, people science, workplace AI and career experience, grounded in research.
+Public career portfolio: data science, product and people analytics, measurement science and applied AI, grounded in research.
 GitHub Pages serves the site at
 https://mberca-lab.github.io/cv-margarita/.
 
 The public edition uses LinkedIn for contact. Personal application CVs are not
 hosted in this repository or offered as downloads.
-The opening section positions the portfolio around people analytics, people science
-and workplace AI, with employee listening, retention and measurement examples, and direct routes
-to career experience and a LinkedIn CV request. Analytical ownership is scoped
-to selected research studies, not a team-wide or programme-wide analytical lead
-role, people management or ML model-development experience.
+The opening section positions the portfolio around data science, analytics and applied AI,
+retaining the HR and people-science foundation, with examples of AI-enabled workflows,
+product content analytics and retention insights. Career experience and CV requests remain
+accessible. Claims distinguish selected study ownership, workflow development and delivered
+recommendations from programme-wide leadership, production deployment or measured impact.
 
 ## Update the content
 
@@ -52,12 +52,12 @@ Telefónica. Keep it curated around delivered research, analytical workstreams
 and measurement programmes, not routine activity counts. The three opening
 evidence links are sourced from `highlights` in `assets/portfolio.json`.
 The private detailed CV expands six leading cases with their question, contribution,
-output and, where supported, analytical approach and interpretation. The two
-remaining cases form a compact supporting-work section. Public evidence links
+output and, where supported, analytical approach and interpretation. The five
+remaining cases form a compact additional-work section. Public evidence links
 appear beside the relevant cases. The website opens with three contrasting
-cases (LinkedIn retention, agentic AI and MetLife measurement); five more
+cases (AI-enabled workflows, content performance and LinkedIn retention); eight more
 remain in a native, keyboard-accessible "Further work" disclosure. Category
-filters search all eight and reveal matching additional cases. Direct case
+filters search all eleven and reveal matching additional cases. Direct case
 links restore the all-work view and open the containing disclosure when needed.
 Microsoft, LinkedIn and MetLife each show two leading achievements in the
 initial career view. Their remaining bullets, and other employers' role details,

@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parent
 URL = (ROOT / "index.html").as_uri()
 THEMES = ["light", "dark", "premium", "retro95"]
-FEATURED_IDS = ["linkedin-retention", "agentic-research", "metlife-service-survey"]
+FEATURED_IDS = ["ai-workflows", "content-performance", "linkedin-retention"]
 DATA = json.loads((ROOT / "assets" / "portfolio.json").read_text(encoding="utf-8"))
 
 
@@ -96,13 +96,13 @@ class ThemeTests(unittest.TestCase):
         visible = self.page.locator(".project:visible")
         self.assertEqual(visible.evaluate_all("(els) => els.map(el => el.id)"),
                          ["case-" + identifier for identifier in FEATURED_IDS])
-        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 8 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 11 examples")
         self.page.locator("#more-work > summary").focus()
         self.page.keyboard.press("Enter")
         self.assertEqual(visible.count(), len(DATA["projects"]))
-        expect(self.page.locator("#project-count")).to_have_text("Showing 8 of 8 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 11 of 11 examples")
         for category, label in [("research", "Workplace AI"), ("workforce", "Workforce & measurement"),
-                                ("customer", "Customer analytics")]:
+                                ("customer", "Customer analytics"), ("applied-ai", "AI solutions"), ("product", "Product analytics")]:
             self.page.get_by_role("button", name=label, exact=True).click()
             self.assertEqual(visible.count(), sum(p["category"] == category for p in DATA["projects"]))
         self.page.get_by_role("button", name="All work", exact=True).click()
@@ -112,7 +112,7 @@ class ThemeTests(unittest.TestCase):
         self.assertEqual(visible.count(), len(DATA["projects"]))
         self.page.locator("#more-work > summary").click()
         self.assertEqual(visible.count(), len(FEATURED_IDS))
-        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 8 examples")
+        expect(self.page.locator("#project-count")).to_have_text("Showing 3 of 11 examples")
         for project in DATA["projects"]:
             case = self.page.locator("#case-" + project["id"])
             for field in ["question", "contribution", "outcome"]:
@@ -142,8 +142,8 @@ class ThemeTests(unittest.TestCase):
             self.page.get_by_role("button", name="Customer analytics", exact=True).click()
             self.assertEqual(self.page.locator(".project:visible").count(),
                              sum(p["category"] == "customer" for p in DATA["projects"]))
-            self.page.locator('.proof[href="#case-metlife-service-survey"]').click()
-            self.assertTrue(self.page.locator("#case-metlife-service-survey").is_visible())
+            self.page.locator('.proof[href="#case-ai-workflows"]').click()
+            self.assertTrue(self.page.locator("#case-ai-workflows").is_visible())
             for research in DATA["research"][1:]:
                 self.assertEqual(self.page.locator(".research-notes a").filter(
                     has_text=research["linkLabel"]).get_attribute("href"), research["url"])
@@ -154,7 +154,7 @@ class ThemeTests(unittest.TestCase):
                 with fitz.open(output) as document:
                     self.assertEqual(len(document), 2, theme)
                     self.assertIn("2025 Agentic Teaming & Trust Research Report",
-                                  document[0].get_text())
+                                  " ".join(document[0].get_text().split()))
                 self.assertTrue(self.page.locator(".shell").is_hidden())
                 self.assertEqual(self.page.locator("body").evaluate(
                     "(el) => getComputedStyle(el).backgroundColor"), "rgb(255, 255, 255)")
